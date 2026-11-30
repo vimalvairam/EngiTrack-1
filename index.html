@@ -11,6 +11,7 @@
 <script src="https://unpkg.com/lucide@latest"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
 <!-- Microsoft Bot Framework Web Chat CDN -->
 <script src="https://cdn.botframework.com/botframework-webchat/latest/webchat.js"></script>
 
@@ -1566,7 +1567,7 @@ tbody tr:hover td{background:rgba(59,130,246,.08)}
       </div>
       <section class="gd-card" id="gd-accextractor"><div class="gd-head"><span class="gd-ico" style="--c:#06b6d4"><i data-lucide="file-search" style="width:22px;height:22px"></i></span><div><h2>ACC Extractor</h2><p>Lists the open documents in an ACC export.</p></div></div><ol class="gd-steps"><li>Click <b>Upload ACC File</b> and choose the ACC export (.xlsx / .xlsm).</li><li>Click <b>Extract ACC Data</b>. Documents with status <b>Open</b> whose file name starts with a 1JNL number are listed.</li><li>Review the S.No, Document Number, Document Name and Status table.</li><li>Click <b>Download Excel</b> to save the list as ACC_Extract.xlsx.</li></ol><div class="gd-tip"><b>Tip:</b> The same count feeds <b>Review pending with HE</b> in the CDL Dashboard once you upload the ACC extract there.</div></section>
       <section class="gd-card" id="gd-accrevisiontracker"><div class="gd-head"><span class="gd-ico" style="--c:#8b5cf6"><i data-lucide="history" style="width:22px;height:22px"></i></span><div><h2>ACC Revision Tracker</h2><p>Tracks revision cycles and approval summaries from an ACC report.</p></div></div><ol class="gd-steps"><li>Click <b>Upload ACC Report</b> and choose the ACC report file.</li><li>Click <b>Create Approval Summary</b> to see each document with its latest revision, approval status, first submission date, last approval date and days to approval.</li><li>Use the Download option shown above the result table to save it as Excel.</li></ol></section>
-      <section class="gd-card" id="gd-cdldashboard"><div class="gd-head"><span class="gd-ico" style="--c:#3b82f6"><i data-lucide="layout-dashboard" style="width:22px;height:22px"></i></span><div><h2>CDL Dashboard</h2><p>Extracts CDL documents for your team and summarises their status.</p></div></div><ol class="gd-steps"><li>Click <b>Upload CDL File</b>. The file must have a sheet named <b>CDL</b>. Columns are found by their header names, so BF800 and KN800 files both work.</li><li>Select one or more <b>Owning Organisations</b> and/or <b>Responsible Persons</b> (Ctrl / Cmd + click for several). Optionally pick one or more <b>Site IDs</b>; the list shows only the sites of your selection, and leaving it empty extracts all sites.</li><li>Click <b>Extract</b>. The table shows Document ID, Title, Revision ID, Document Kind, Site ID, Document Life cycle state (empty = Yet to be Submitted), Area and Supplier Name. Use the filter row to narrow it (the <b>Site ID</b> filter lets you tick several sites) and <b>Download Excel</b> to save exactly what is shown (file name carries the Site ID and date).</li><li>Optional: click <b>Upload ACC Extract</b> and choose the ACC file to fill <b>Review pending with HE</b>.</li><li>Click <b>Create Dashboard</b>. The <b>Overview</b> tab shows the summary table with a pie chart. Use the <b>Site ID</b> filter to limit it to one site.</li><li>Click any description in the table to list its documents, filter them and <b>Download Excel</b>.</li><li>Open the <b>Tracking Analytics</b> tab for status, approval category, supplier, area, ageing and delay-reason charts.</li></ol><div class="gd-tip"><b>Tip:</b> Cat 1 and Cat 4 documents count as approved. Resubmission pending with a supplier = that supplier's documents returned by the customer as Cat 2 or Cat 3 (same rule as the pie chart and Tracking Analytics). Documents still with the customer are not included. Documents pending with client = documents whose Document Life cycle state is Sent to customer for approval. Supplier 1 and Supplier 2 are the two suppliers with the most documents in your extract.</div></section>
+      <section class="gd-card" id="gd-cdldashboard"><div class="gd-head"><span class="gd-ico" style="--c:#3b82f6"><i data-lucide="layout-dashboard" style="width:22px;height:22px"></i></span><div><h2>CDL Dashboard</h2><p>Extracts CDL documents for your team and summarises their status.</p></div></div><ol class="gd-steps"><li>Click <b>Upload CDL File</b>. The file must have a sheet named <b>CDL</b>. Columns are found by their header names, so BF800 and KN800 files both work.</li><li>Select one or more <b>Owning Organisations</b> and/or <b>Responsible Persons</b> (Ctrl / Cmd + click for several). Optionally pick one or more <b>Site IDs</b>; the list shows only the sites of your selection, and leaving it empty extracts all sites. After the first Extract, changing any of these selections updates the table and the dashboard (including the pie chart) automatically.</li><li>Click <b>Extract</b>. The table shows Document ID, Title, Revision ID, Document Kind, Site ID, Document Life cycle state (empty = Yet to be Submitted), Area and Supplier Name. Use the filter row to narrow it (the <b>Site ID</b> filter lets you tick several sites) and <b>Download Excel</b> to save exactly what is shown (file name carries the Site ID and date).</li><li>Optional: click <b>Upload ACC Extract</b> and choose the ACC file to fill <b>Review pending with HE</b>.</li><li>Click <b>Create Dashboard</b>. The <b>Overview</b> tab shows the summary table with a pie chart. Use the <b>Site ID</b> filter to limit it to one site.</li><li>Click any description in the table to list its documents, filter them and <b>Download Excel</b>.</li><li>Click <b>1-Page PPT Summary</b> for a single editable PowerPoint slide with the dashboard table, the document status pie and status by supplier. The title names the selected sites.</li><li>Open the <b>Tracking Analytics</b> tab for status, approval category, supplier, area, ageing and delay-reason charts.</li></ol><div class="gd-tip"><b>Tip:</b> Cat 1 and Cat 4 documents count as approved. Resubmission pending with a supplier = that supplier's documents returned by the customer as Cat 2 or Cat 3 (same rule as the pie chart and Tracking Analytics). Documents still with the customer are not included. Documents pending with client = documents whose Document Life cycle state is Sent to customer for approval. Supplier 1 and Supplier 2 are the two suppliers with the most documents in your extract.</div></section>
       <section class="gd-card" id="gd-planningdashboard"><div class="gd-head"><span class="gd-ico" style="--c:#10b981"><i data-lucide="clipboard-list" style="width:22px;height:22px"></i></span><div><h2>Planning Dashboard</h2><p>Site and area wise planning, lifecycle status and schedule results.</p></div></div><ol class="gd-steps"><li>Click <b>Upload CDL</b> and choose the CDL file (Excel or CSV).</li><li>Select the <b>Owning Organisation</b> and/or <b>Responsible Person</b>. The dashboard opens only after you select.</li><li>Read the project header: Overall, and per-site completion rings.</li><li>Click a <b>Site ID</b> on the left. Its areas drop down and the whole dashboard shows only that site; click an area to narrow further, click the site again to close it.</li><li>Use <b>Lifecycle Status</b>, <b>Approval Category</b>, <b>Supplier</b>, <b>Schedule Result</b> and the search box, then <b>Apply</b>. <b>Reset</b> clears everything.</li><li>Read the KPI cards (Total, CAT-1 Approved, Approved with Comments, Sent to Customer for Approval, Customer Rejected, Total Resubmissions) and the document table with Baseline Date, First Submission Date, Schedule Result and Variance Days.</li><li>Use the <b>Analytics</b> and <b>Withdrawn Documents</b> tabs, and <b>Export Current View to Excel</b> to save the current table.</li></ol></section>
       <section class="gd-card" id="gd-baselinetracking"><div class="gd-head"><span class="gd-ico" style="--c:#f59e0b"><i data-lucide="calendar-check" style="width:22px;height:22px"></i></span><div><h2>Baseline Tracking</h2><p>Planned (baseline) versus actual first submission report.</p></div></div><ol class="gd-steps"><li>Click <b>Upload CDL</b> and choose the CDL file.</li><li>Select the <b>Owning Organisation</b> and/or <b>Responsible Person</b>.</li><li>Click <b>Generate Plan vs Actual Submission Report</b>.</li><li>Use the <b>Site ID</b>, submission status and search filters above the table.</li><li>Review the planned date, actual first submittal date, variance in days, submission status and <b>Delay Reason</b>, together with the charts for the selected rows.</li><li>Click <b>Download Excel</b> to save the rows shown.</li></ol><div class="gd-tip"><b>Tip:</b> Variance = actual first submittal date minus baseline date. Negative means early. Documents not yet submitted and past their baseline are shown as overdue.</div></section>
       <section class="gd-card" id="gd-askengitrackassistant"><div class="gd-head"><span class="gd-ico" style="--c:#f43f5e"><i data-lucide="bot" style="width:22px;height:22px"></i></span><div><h2>Ask EngiTrack assistant</h2><p>Ask questions about the data you have loaded.</p></div></div><ol class="gd-steps"><li>Open any module and load your file first (the <b>Ask EngiTrack</b> button appears at the bottom right).</li><li>Type a question, for example <i>summary</i>, <i>status by supplier</i>, <i>area wise status</i>, <i>which documents are overdue?</i>, <i>top delay reasons</i> or a document number.</li><li>Add a site, supplier or area name to narrow the answer, for example <i>overdue documents for KHAVDA</i>.</li><li>For supplier, site or area wise status, use the <b>Download Excel</b> button under the reply.</li></ol></section>
@@ -1814,17 +1815,17 @@ tbody tr:hover td{background:rgba(59,130,246,.08)}
         <div class="filter-grid">
             <div class="filter-group">
                 <label class="fl">Owning Organisation</label>
-                <select id="ownerFilter" multiple size="8" onchange="cdlSiteSrcRefresh()"></select>
+                <select id="ownerFilter" multiple size="8" onchange="cdlSelChanged()"></select>
                 <div class="hint">Ctrl / Cmd + click to select more than one</div>
             </div>
             <div class="filter-group">
                 <label class="fl">Responsible Person</label>
-                <select id="responsibleFilter" multiple size="8" onchange="cdlSiteSrcRefresh()"></select>
+                <select id="responsibleFilter" multiple size="8" onchange="cdlSelChanged()"></select>
                 <div class="hint">Ctrl / Cmd + click to select more than one</div>
             </div>
             <div class="filter-group">
                 <label class="fl">Site ID</label>
-                <select id="cdlSiteSrc" multiple size="8"></select>
+                <select id="cdlSiteSrc" multiple size="8" onchange="cdlAutoReextract()"></select>
                 <div class="hint" id="cdlSiteSrcHint">Optional. Lists the sites of the selected organisation / person. None selected = all sites.</div>
             </div>
         </div>
@@ -1838,6 +1839,7 @@ tbody tr:hover td{background:rgba(59,130,246,.08)}
             <input type="file" id="cdlAccFile" accept=".xlsx,.xls,.xlsm">
         </label>
         <button class="btn" id="cdlDashBtn" onclick="createCDLDashboard()"><i data-lucide="layout-dashboard"></i> Create Dashboard</button>
+        <button type="button" class="btn btn-secondary" onclick="pptCDL()" title="Create a one-slide PowerPoint summary of this page"><i data-lucide="presentation"></i> 1-Page PPT Summary</button>
         <span id="cdlAccMsg" class="action-msg"></span>
     </div>
 
@@ -3049,6 +3051,20 @@ function cdlSiteSrcRefresh(){
   });
   if(hint)hint.textContent=(owners.size||people.size?cnt.size+' site(s) for the selected organisation / person.':cnt.size+' site(s) in the CDL.')+' None selected = all sites. Ctrl / Cmd + click for several.';
 }
+/* Once Extract has been run, changing the Owning Organisation, Responsible Person or Site ID selection
+   re-extracts automatically, and an open dashboard (pie chart, table, analytics) is rebuilt for the new selection. */
+let cdlAutoTimer=null;
+function cdlSelChanged(){cdlSiteSrcRefresh();cdlAutoReextract();}
+function cdlAutoReextract(){
+  clearTimeout(cdlAutoTimer);
+  cdlAutoTimer=setTimeout(()=>{
+    if(!document.getElementById('cdlExtractOutput').innerHTML)return;   /* Extract not run yet */
+    if(!['ownerFilter','responsibleFilter','cdlSiteSrc'].some(id=>document.getElementById(id).selectedOptions.length))return;
+    const dashOpen=!!document.getElementById('cdlDashOutput').innerHTML;
+    extractCDLRows();
+    if(dashOpen&&cdlExtractView.length)createCDLDashboard(true);
+  },300);
+}
 function loadCDLFilterFile(e){
 
     const file = e.target.files[0];
@@ -3155,13 +3171,14 @@ let cdlApprovalMissing=false, cdlAccOpenSet=null, cdlAccOpenTotal=0, cdlAccDocs=
 let cdlExtractRows=[], cdlExtractView=[], cdlExtractSelCount={o:0,p:0,total:0};
 /* Site ID filter in the extract table is a multi-select: cdlSiteOpts = available sites, cdlSiteSel = selected (empty = all) */
 let cdlSiteOpts=[], cdlSiteSel=new Set();
-function cdlSiteLabel(){return [...cdlSiteSel].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})).join(', ');}
+let cdlSrcSites=[];   /* Site IDs picked in Source & Selection at the last Extract */
+function cdlSiteLabel(){return cdlSiteSel.size?[...cdlSiteSel].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})).join(', '):cdlSrcSites.join(', ');}
 function cdlMsReset(){cdlSiteSel=new Set();cdlSiteOpts=[];const p=document.getElementById('cdlMsPop');if(p)p.remove();}
 function cdlMsUpdateBtn(){
   const b=document.getElementById('cdlFlt_4');if(!b||b.dataset.kind!=='multi')return;
   const n=cdlSiteSel.size,t=n===0?'All':(n===1?[...cdlSiteSel][0]:n+' sites selected');
   b.innerHTML='<span>'+trkEsc(t)+'</span><span style="opacity:.7">&#9662;</span>';
-  b.title=n?cdlSiteLabel():'All sites';
+  b.title=n?[...cdlSiteSel].join(', '):'All sites';
   b.classList.toggle('on',n>0);
 }
 function cdlMsToggle(ev){
@@ -3308,6 +3325,7 @@ function extractCDLRows(){
     cdlExtractRows.push(vals);
   }
   cdlExtractSelCount={o:owners.size,p:people.size,s:srcSites.size,total:cdlFilterData.length-hdrRow-1};
+  cdlSrcSites=[...srcSites].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
   renderCDLExtract(missing);
 }
 
@@ -3367,7 +3385,7 @@ function applyCDLExtractFilters(){
     ? cdlExtractView.map(r=>'<tr>'+r.map((v,i)=>'<td'+(i===1?' class="cdlx-title"':'')+'>'+e(v)+'</td>').join('')+'</tr>').join('')
     : '<tr><td colspan="'+CDL_EXTRACT_COLS.length+'" style="text-align:center!important;color:var(--text-muted);padding:28px">No rows match.</td></tr>';
   document.getElementById('cdlExtractCount').textContent='Showing '+cdlExtractView.length+' of '+cdlExtractRows.length+' extracted rows'
-    +(cdlSiteSel.size?' (Site ID: '+cdlSiteLabel()+')':'');
+    +(cdlSiteSel.size?' (Site ID: '+[...cdlSiteSel].join(', ')+')':'');
   /* keep an open dashboard in step with the table */
   const dash=document.getElementById('cdlDashOutput');
   if(cdlDashCtx&&dash&&dash.innerHTML){
@@ -3767,18 +3785,9 @@ function cdlDetClear(){
 
 function cdlDashTabChange(t){cdlDashTab=t;createCDLDashboard(true);}
 
-function createCDLDashboard(keep){
-  const out=document.getElementById('cdlDashOutput');
-  const allRows=cdlExtractView;
-  if(keep!==true){cdlDashSite='';cdlDashSel=-1;cdlDashTab='overview';}
-  const siteList=[...new Set(allRows.map(r=>r[4]).filter(v=>v!==""))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
-  if(cdlDashSite&&!siteList.includes(cdlDashSite))cdlDashSite='';
-  const rows=cdlDashSite?allRows.filter(r=>r[4]===cdlDashSite):allRows;
-  const siteLbl=cdlDashSite||cdlSiteLabel();
-  if(!allRows.length){alert('Click Extract first (at least one row must be shown in the table), then create the dashboard.');return;}
-  const e=trkEsc;
-  cdlAnDestroy();
-
+/* Dashboard figures (summary table, pie and drill-down filters) for the rows in scope.
+   Shared by the on-screen dashboard and the 1-Page PPT Summary so both always show the same numbers. */
+function cdlDashCompute(allRows,rows){
   const cnt={};
   allRows.forEach(r=>{const n=String(r[7]||"").trim();if(!n||/\(\s*tbd\s*\)|^tbd$/i.test(n))return;cnt[n]=(cnt[n]||0)+1;});
   const names=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]);
@@ -3843,10 +3852,27 @@ function createCDLDashboard(keep){
     m=>m.si===0&&m.is23, m=>m.si===1&&m.is23,
     m=>m.si===0, m=>m.si===1, m=>true
   ];
+  return {S:S,names:names,meta:meta,pie:pie,T:T,F:F,total:total};
+}
+
+function createCDLDashboard(keep){
+  const out=document.getElementById('cdlDashOutput');
+  const allRows=cdlExtractView;
+  if(keep!==true){cdlDashSite='';cdlDashSel=-1;cdlDashTab='overview';}
+  const siteList=[...new Set(allRows.map(r=>r[4]).filter(v=>v!==""))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
+  if(cdlDashSite&&!siteList.includes(cdlDashSite))cdlDashSite='';
+  const rows=cdlDashSite?allRows.filter(r=>r[4]===cdlDashSite):allRows;
+  const siteLbl=cdlDashSite||cdlSiteLabel();
+  if(!allRows.length){alert('Click Extract first (at least one row must be shown in the table), then create the dashboard.');return;}
+  const e=trkEsc;
+  cdlAnDestroy();
+
+  const D=cdlDashCompute(allRows,rows);
+  const S=D.S,names=D.names,meta=D.meta,pie=D.pie,T=D.T,F=D.F,total=D.total;
   cdlDashCtx={meta:meta,F:F,T:T};
   let html='<div class="cdld-title">CDL Dashboard'+(siteLbl?' - '+e(siteLbl):'')+'</div>'
     +'<div style="display:flex;align-items:center;gap:10px;margin-top:12px"><span style="font-weight:600">Site ID</span>'
-    +'<select class="cdlx-in" style="width:300px" onchange="cdlDashSiteChange(this.value)"><option value="">'+(cdlSiteSel.size>1?'All selected sites ('+cdlSiteSel.size+')':'All Sites')+'</option>'
+    +'<select class="cdlx-in" style="width:300px" onchange="cdlDashSiteChange(this.value)"><option value="">'+(siteList.length>1&&(cdlSiteSel.size>1||cdlSrcSites.length>1)?'All selected sites ('+siteList.length+')':'All Sites')+'</option>'
     +siteList.map(v=>'<option value="'+e(v)+'"'+(v===cdlDashSite?' selected':'')+'>'+e(v)+'</option>').join('')
     +'</select></div>'
     +'<div class="pln-tabs" style="margin-top:18px"><button type="button" class="pln-tab'+(cdlDashTab==='overview'?' active':'')+'" onclick="cdlDashTabChange(\'overview\')">Overview</button>'
@@ -3879,7 +3905,7 @@ function createCDLDashboard(keep){
       type:'pie',
       data:{labels:labels.map((l,i)=>l+': '+pie[i]),datasets:[{data:pie,backgroundColor:['#10b981','#f59e0b','#3b82f6','#ef4444'],borderColor:'#151c2c',borderWidth:2}]},
       options:{responsive:true,maintainAspectRatio:false,plugins:{
-        title:{display:true,text:'Document status'+(siteLbl?' - '+(siteLbl.length>60?cdlSiteSel.size+' sites':siteLbl):''),color:'#f8fafc',font:{weight:700,size:14}},
+        title:{display:true,text:'Document status'+(siteLbl?' - '+(siteLbl.length>60?siteLbl.split(', ').length+' sites':siteLbl):''),color:'#f8fafc',font:{weight:700,size:14}},
         legend:{position:'bottom',labels:{color:'#f8fafc',font:{weight:600}}},
         tooltip:{callbacks:{label:c=>{const t=pie.reduce((a,b)=>a+b,0);return ' '+c.parsed+' ('+(t?(c.parsed/t*100).toFixed(1):'0.0')+'%)';}}}}}
     });
@@ -5008,6 +5034,144 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 });
+
+</script>
+<script>
+/* ===================== 1-Page PPT Summary =====================
+   Builds one editable 16:9 PowerPoint slide from the data currently shown on a module page:
+   KPI tiles, a native (editable) PowerPoint chart and a summary table. Runs in the browser with PptxGenJS. */
+const PPT_C={navy:'1F2A44',blue:'2563EB',sky:'3B82F6',green:'10B981',amber:'F59E0B',red:'EF4444',purple:'8B5CF6',gray:'64748B',slate:'94A3B8',ink:'334155',tile:'F1F5F9',line:'E2E8F0'};
+function pptShort(t,n){t=String(t==null?'':t).replace(/\s+/g,' ').trim();return t.length>n?t.slice(0,n-1)+'…':t;}
+function pptPct(a,b){return b>0?(a/b*100).toFixed(1)+'%':'0.0%';}
+function pptToday(){const d=new Date();return blnFmt(d);}
+function pptStamp(){const d=new Date(),p=n=>String(n).padStart(2,'0');return d.getFullYear()+p(d.getMonth()+1)+p(d.getDate());}
+function pptSel(id){const el=document.getElementById(id);return el?[...el.selectedOptions].map(o=>o.value):[];}
+function pptScope(ownId,respId,extra){
+  const o=pptSel(ownId),p=pptSel(respId),parts=[];
+  const lst=a=>a.length<=2?a.join(', '):a.slice(0,2).join(', ')+' +'+(a.length-2)+' more';
+  if(o.length)parts.push('Owning Org: '+lst(o));
+  if(p.length)parts.push('Responsible: '+lst(p));
+  (extra||[]).forEach(x=>{if(x)parts.push(x);});
+  return parts.join('   |   ');
+}
+
+/* ---- slide building blocks ---- */
+const PPT_W=13.333,PPT_M=0.4,PPT_F='Calibri';
+function pptBegin(o){
+  if(typeof PptxGenJS==='undefined'){alert('The PowerPoint library could not load (internet access is needed for it). Check the connection and try again.');return null;}
+  const pptx=new PptxGenJS();
+  pptx.layout='LAYOUT_WIDE';pptx.title=o.title;pptx.company='EngiTrack';
+  const s=pptx.addSlide();s.background={color:'FFFFFF'};
+  const W=PPT_W,M=PPT_M,F=PPT_F;
+  s.addShape(pptx.ShapeType.rect,{x:0,y:0,w:W,h:0.85,fill:{color:PPT_C.navy},line:{color:PPT_C.navy}});
+  s.addShape(pptx.ShapeType.rect,{x:0,y:0.85,w:W,h:0.05,fill:{color:PPT_C.blue},line:{color:PPT_C.blue}});
+  const tl=o.title.length,tfs=tl>62?17:tl>48?20:24;
+  s.addText(pptShort(o.title,85),{x:M,y:0.12,w:9.6,h:0.6,fontFace:F,fontSize:tfs,bold:true,color:'FFFFFF',valign:'middle',margin:0,fit:'shrink'});
+  s.addText('EngiTrack  |  '+pptToday(),{x:10.1,y:0.12,w:W-10.1-M,h:0.6,fontFace:F,fontSize:11,color:'CBD5E1',align:'right',valign:'middle',margin:0});
+  if(o.subtitle)s.addText(pptShort(o.subtitle,190),{x:M,y:0.98,w:W-2*M,h:0.34,fontFace:F,fontSize:11.5,color:PPT_C.gray,valign:'middle',margin:0});
+  return {pptx:pptx,s:s};
+}
+function pptSecTitle(s,txt,x,y,w){s.addText(txt,{x:x,y:y,w:w,h:0.3,fontFace:PPT_F,fontSize:12,bold:true,color:PPT_C.navy,margin:0,valign:'middle'});}
+/* returns false when the chart has no data */
+function pptChartAt(ctx,ch,x,y,w,h){
+  const s=ctx.s,pptx=ctx.pptx,F=PPT_F;
+  if(!ch||!ch.values||!ch.values.some(v=>v>0))return false;
+  let labels=ch.labels,values=ch.values,colors=ch.colors;
+  if(ch.type==='doughnut'){
+    const keep=values.map((v,i)=>v>0?i:-1).filter(i=>i>-1);
+    labels=keep.map(i=>labels[i]+' ('+values[i]+')');colors=keep.map(i=>colors[i%colors.length]);values=keep.map(i=>values[i]);
+    s.addChart(pptx.ChartType.doughnut,[{name:ch.title,labels:labels,values:values}],{
+      x:x,y:y,w:w,h:h,holeSize:55,chartColors:colors,
+      showLegend:true,legendPos:'r',legendFontSize:ch.legendSize||10,legendFontFace:F,legendColor:PPT_C.ink,
+      showPercent:true,showValue:false,dataLabelColor:'FFFFFF',dataLabelFontSize:9,dataLabelFontBold:true});
+  }else{
+    s.addChart(pptx.ChartType.bar,[{name:ch.series||'Documents',labels:labels.map(l=>pptShort(l,30)),values:values}],{
+      x:x,y:y,w:w,h:h,barDir:'bar',barGapWidthPct:45,
+      chartColors:colors&&colors.length>1&&colors.length>=values.length?colors:[(colors&&colors[0])||PPT_C.sky],
+      showValue:true,dataLabelFontSize:9,dataLabelColor:PPT_C.ink,dataLabelPosition:'outEnd',
+      catAxisLabelFontSize:9.5,catAxisLabelColor:PPT_C.ink,catAxisLabelFontFace:F,catAxisOrientation:'maxMin',
+      valAxisHidden:true,valGridLine:{style:'none'},catGridLine:{style:'none'},showLegend:false});
+  }
+  return true;
+}
+/* t = {title, head, rows, colW (relative), align, maxRows, rowH, fontSize}; every cell is kept to one line */
+function pptTableAt(ctx,t,x,y,w){
+  const s=ctx.s,maxRows=t.maxRows||12,all=t.rows,shown=all.slice(0,maxRows);
+  pptSecTitle(s,t.title+(all.length>maxRows?'  (top '+maxRows+' of '+all.length+')':''),x,y,w);
+  const al=i=>(t.align&&t.align[i])||'left';
+  const head=t.head.map((h,i)=>({text:h,options:{bold:true,color:'FFFFFF',fill:{color:PPT_C.navy},align:al(i)}}));
+  const body=shown.map((r,ri)=>r.map((c,i)=>{
+    const cell=(c&&typeof c==='object'&&'text' in c)?c:{text:String(c==null?'':c)};
+    const op=Object.assign({fill:{color:ri%2?'F8FAFC':'FFFFFF'},color:PPT_C.ink,align:al(i)},cell.options||{});
+    return {text:String(cell.text),options:op};
+  }));
+  if(!body.length)body.push([{text:'No documents in this view',options:{colspan:t.head.length,align:'center',color:PPT_C.gray,italic:true}}]);
+  const sumW=t.colW.reduce((a,b)=>a+b,0),fs=t.fontSize||9.5;
+  const fitC=i=>Math.max(4,Math.floor((t.colW[i]/sumW*w-0.12)*15*9.5/fs));
+  head.forEach((h,i)=>{h.text=pptShort(h.text,fitC(i));});
+  body.forEach(r=>r.forEach((c,i)=>{if(!c.options.colspan)c.text=pptShort(c.text,fitC(i));}));
+  s.addTable([head].concat(body),{x:x,y:y+0.34,w:w,colW:t.colW.map(f=>f/sumW*w),fontFace:PPT_F,fontSize:fs,
+    rowH:t.rowH||0.255,valign:'middle',margin:[2,5,2,5],border:{type:'solid',pt:0.5,color:PPT_C.line},autoPage:false});
+}
+function pptEnd(ctx,o){
+  const s=ctx.s,pptx=ctx.pptx,W=PPT_W,M=PPT_M,F=PPT_F;
+  if(o.notes&&o.notes.filter(Boolean).length){
+    s.addShape(pptx.ShapeType.rect,{x:M,y:6.6,w:W-2*M,h:0.46,fill:{color:'EFF6FF'},line:{color:'BFDBFE',width:0.75}});
+    s.addText([{text:'Key points:  ',options:{bold:true,color:PPT_C.blue}},{text:o.notes.filter(Boolean).join('     •     '),options:{color:PPT_C.ink}}],
+      {x:M+0.12,y:6.6,w:W-2*M-0.24,h:0.46,fontFace:F,fontSize:10.5,valign:'middle',margin:0,fit:'shrink'});
+  }
+  s.addText(pptShort(o.source||'',160),{x:M,y:7.12,w:9,h:0.26,fontFace:F,fontSize:8.5,color:PPT_C.slate,margin:0,valign:'middle'});
+  s.addText('Generated by EngiTrack on '+pptToday(),{x:9.4,y:7.12,w:W-9.4-M,h:0.26,fontFace:F,fontSize:8.5,color:PPT_C.slate,align:'right',margin:0,valign:'middle'});
+  pptx.writeFile({fileName:o.file+'_'+pptStamp()+'.pptx'});
+}
+
+/* ---------- CDL Dashboard ----------
+   Layout: dashboard summary table (left), document status pie and supplier status table (right).
+   The title names the selected sites. */
+function pptCDL(){
+  if(typeof cdlExtractView==='undefined'||!cdlExtractView.length){alert('Upload the CDL, select the organisation / person and click Extract first.');return;}
+  const allRows=cdlExtractView;
+  const rows=cdlDashSite?allRows.filter(r=>r[4]===cdlDashSite):allRows;
+  const D=cdlDashCompute(allRows,rows),N=D.total,pie=D.pie;
+  const sites=[...new Set(rows.map(r=>r[4]).filter(v=>v!==''))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
+  const picked=!!(cdlDashSite||cdlSiteSel.size||cdlSrcSites.length);
+  const siteTxt=sites.length===0?'No Site ID':sites.length<=3?sites.join(', '):sites.slice(0,2).join(', ')+' +'+(sites.length-2)+' more';
+  const title='CDL Status Summary - '+(picked||sites.length<=3?siteTxt:'All Sites ('+sites.length+')');
+  const subtitle=pptScope('ownerFilter','responsibleFilter',[sites.length>3||(!picked&&sites.length>1)?'Sites: '+sites.join(', '):'']);
+
+  const ctx=pptBegin({title:title,subtitle:subtitle});if(!ctx)return;
+  const M=PPT_M,top=1.42;
+
+  /* left: the dashboard table exactly as on screen */
+  const lw=6.25;
+  pptTableAt(ctx,{title:'CDL dashboard',head:['S.No','Description','Count'],
+    rows:D.T.map((t,i)=>{
+      const pc=!!t[2],hl=pc?{fill:{color:'ECFDF5'},bold:true,color:'047857'}:{};
+      return [{text:String(i+1),options:Object.assign({color:PPT_C.gray},pc?{fill:{color:'ECFDF5'}}:{})},{text:t[0],options:hl},{text:String(t[1]),options:Object.assign({bold:true},hl)}];
+    }),
+    colW:[0.5,4.6,1.15],align:['center','left','right'],maxRows:19,rowH:0.232,fontSize:9},M,top,lw);
+
+  /* right: pie + supplier status */
+  const rx=M+lw+0.3,rw=PPT_W-rx-M;
+  pptSecTitle(ctx.s,'Document status',rx,top,rw);
+  pptChartAt(ctx,{type:'doughnut',title:'Document status',labels:['Approved (Cat 1 & 4)','Resubmission pending (Cat 2 & 3)','Submitted - under review','1st submission yet to be done'],
+    values:pie,colors:[PPT_C.green,PPT_C.amber,PPT_C.sky,PPT_C.red],legendSize:9.5},rx,top+0.3,rw,2.3);
+  const sup=[...cdlGroup(rows,r=>r[7]||'(Blank)').entries()].sort((a,c)=>c[1].length-a[1].length);
+  pptTableAt(ctx,{title:'Status by supplier',head:['Supplier','Total','Approved','Resub.','Review','Yet','Compl.'],
+    rows:sup.map(([k,l])=>{const x=[0,0,0,0];l.forEach(r=>x[cdlBucket(r)]++);return [k,l.length,x[0],x[1],x[2],x[3],pptPct(x[0],l.length)];}),
+    colW:[2.6,0.7,0.85,0.75,0.75,0.6,0.85],align:['left','right','right','right','right','right','right'],maxRows:6,rowH:0.24,fontSize:9},rx,top+2.75,rw);
+
+  /* key points */
+  const today=new Date();today.setHours(0,0,0,0);
+  let onT=0,late=0,od=0,hasDates=false;
+  rows.forEach(r=>{const t=cdlTimeInfo(r,today);if(r.plan)hasDates=true;if(t.kind==='ontime')onT++;else if(t.kind==='late')late++;else if(t.kind==='overdue')od++;});
+  const sub=pie[0]+pie[1]+pie[2];
+  const notes=['Completion (Cat 1 & 4): '+pptPct(pie[0],N),sub+' of '+N+' submitted ('+pptPct(sub,N)+')'];
+  if(hasDates)notes.push('On-time submissions: '+pptPct(onT,onT+late),'Overdue, not submitted: '+od);
+  if(D.names.length>2)notes.push((D.names.length-2)+' other supplier(s) counted in the total only');
+  pptEnd(ctx,{notes:notes,source:'Source: CDL extract, '+N+' documents'+(sites.length?' | Site ID: '+sites.join(', '):''),
+    file:'CDL_Summary_'+(sites.length&&sites.length<=3?sites.join('_'):sites.length?'MultiSite':'NoSite').replace(/[^A-Za-z0-9_]+/g,'_')});
+}
 
 </script>
 </body>
